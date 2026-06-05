@@ -3,7 +3,7 @@
     <h1>404 ❌ Sahifa topilmadi</h1>
 
     <router-link to="/student">
-      <b></b>bosh sahifaga qaytish
+      <b></b>Bosh sahifaga qaytish
     </router-link>
   </div>
 </template>
