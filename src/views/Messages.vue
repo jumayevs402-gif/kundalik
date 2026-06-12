@@ -1,0 +1,103 @@
+<template>
+  <div class="chat-system-architecture">
+    <div class="split-layout-container">
+      <div class="contacts-sidebar-panel">
+        <div class="search-box-wrapper">
+          <input v-model="contactSearchQuery" type="text" placeholder="Kontaktlarni qidirish..." />
+        </div>
+        <div class="contacts-stack">
+          <div v-for="chat in filteredChats" :key="chat.id" class="contact-card-node" :class="{ active: selectedRoomId === chat.id }" @click="selectedRoomId = chat.id">
+            <div class="node-avatar">💬</div>
+            <div class="node-details">
+              <h4>{{ chat.participant }}</h4>
+              <p>{{ chat.snippet }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-messaging-engine">
+        <header class="engine-header">
+          <div class="meta">
+            <h4>{{ activeRoomContext.participant }}</h4>
+            <p>Roli: Interfaol guruh</p>
+          </div>
+        </header>
+
+        <div class="dialogue-scroll-viewport">
+          <div v-for="(message, idx) in activeRoomContext.messages" :key="idx" class="message-wrapper-bubble" :class="{ 'align-right': message.sender === 'me' }">
+            <div class="message-body-bubble">
+              <p>{{ message.payload }}</p>
+              <span class="timestamp">2026-06-12</span>
+            </div>
+          </div>
+        </div>
+
+        <form @submit.prevent="dispatchMessage" class="messaging-input-footer-form">
+          <input v-model="messageInputField" type="text" placeholder="Xabarni formatlash va yuborish..." required />
+          <button type="submit">Yuborish 🚀</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed } from 'vue'
+
+const selectedRoomId = ref(1)
+const messageInputField = ref('')
+const contactSearchQuery = ref('')
+
+const chatDatabase = ref([
+  { id: 1, participant: 'Malika Olimova (Sinf Rahbari)', snippet: 'Ertaga hamma darsda bo\'lsin.', messages: [{ sender: 'teacher', payload: 'Ertaga dars jadvali bo\'yicha nazorat ishi kutilmoqda.' }, { sender: 'me', payload: 'Tushundim ustoz, tayyorgarlik ko\'rib boramiz.' }] },
+  { id: 2, participant: 'Ota-onalar Qo\'mitasi Kengashi', snippet: 'Yig\'ilish bayonnomasi yuklandi.', messages: [{ sender: 'parent', payload: 'Maktab formasi tartibiga rioya qilinishi so\'raladi.' }] }
+])
+
+const filteredChats = computed(() => {
+  return chatDatabase.value.filter(c => c.participant.toLowerCase().includes(contactSearchQuery.value.toLowerCase()))
+})
+
+const activeRoomContext = computed(() => {
+  return chatDatabase.value.find(c => c.id === selectedRoomId.value) || chatDatabase.value[0]
+})
+
+const dispatchMessage = () => {
+  if (!messageInputField.value.trim()) return
+  activeRoomContext.value.messages.push({
+    sender: 'me',
+    payload: messageInputField.value
+  })
+  activeRoomContext.value.snippet = messageInputField.value
+  messageInputField.value = ''
+}
+</script>
+
+<style scoped>
+.chat-system-architecture { background: white; border-radius: 16px; border: 1px solid #e2e8f0; height: calc(100vh - 120px); overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+.split-layout-container { display: grid; grid-template-columns: 320px 1fr; height: 100%; }
+.contacts-sidebar-panel { background: #f8fafc; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; }
+.search-box-wrapper { padding: 16px; border-bottom: 1px solid #e2e8f0; }
+.search-box-wrapper input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; outline: none; box-sizing: border-box; }
+.contacts-stack { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.contact-card-node { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; cursor: pointer; transition: background 0.2s; }
+.contact-card-node:hover { background: #cbd5e1; }
+.contact-card-node.active { background: #e2e8f0; }
+.node-avatar { font-size: 20px; background: white; padding: 8px; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.node-details h4 { margin: 0; font-size: 13px; color: #0f172a; }
+.node-details p { margin: 2px 0 0 0; font-size: 11px; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+.chat-messaging-engine { display: flex; flex-direction: column; background: #fff; }
+.engine-header { padding: 16px 20px; border-bottom: 1px solid #e2e8f0; background: #fff; }
+.engine-header h4 { margin: 0; font-size: 14px; color: #0f172a; }
+.engine-header p { margin: 2px 0 0 0; font-size: 11px; color: #10b981; font-weight: 600; }
+.dialogue-scroll-viewport { flex: 1; padding: 24px; background: #f1f5f9; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.message-wrapper-bubble { display: flex; justify-content: flex-start; }
+.message-wrapper-bubble.align-right { justify-content: flex-end; }
+.message-body-bubble { max-width: 60%; background: white; padding: 12px 16px; border-radius: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 4px; }
+.message-wrapper-bubble.align-right .message-body-bubble { background: #1e293b; color: white; }
+.message-body-bubble p { margin: 0; font-size: 13px; line-height: 1.5; }
+.message-body-bubble .timestamp { font-size: 9px; opacity: 0.6; text-align: right; }
+.messaging-input-footer-form { padding: 16px; background: white; border-top: 1px solid #e2e8f0; display: flex; gap: 12px; }
+.messaging-input-footer-form input { flex: 1; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; }
+.messaging-input-footer-form button { background: #1e293b; color: white; border: none; padding: 0 20px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
+</style>
