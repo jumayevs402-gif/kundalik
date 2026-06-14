@@ -3,7 +3,7 @@
     <header class="tasks-header-wrapper">
       <div class="branding">
         <h2>📋 Uy vazifalari va Mustaqil Ishlar Jurnali</h2>
-        <p>Sardor Rahimov uchun joriy topshiriqlar ro'yxati</p>
+      
       </div>
       <div class="stats-counter">
         Bajarilgan: {{ completedTasksCount }} / {{ centralizedTasksList.length }}

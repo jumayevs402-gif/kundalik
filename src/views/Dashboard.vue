@@ -81,21 +81,26 @@
         <HelloWorld />
 
         <div class="interactive-mini-calendar">
-          <div class="cal-header">
-            <h4>📅 Reja Taqvim - Iyun 2026</h4>
-          </div>
+         <div class="cal-header">
+  <h4>📅 Reja Taqvim - Iyun 2026</h4>
+  <button @click="addNewEvent" style="cursor: pointer; background: #10b981; color: white; border: none; padding: 2px 8px; border-radius: 4px;">+ Qo'shish</button>
+</div>
           <div class="cal-grid-days">
             <span class="grid-head">Du</span><span class="grid-head">Se</span><span class="grid-head">Cho</span>
             <span class="grid-head">Pa</span><span class="grid-head">Ju</span><span class="grid-head">Sha</span>
             <span class="grid-head">Ya</span>
             
-            <span v-for="day in 30" :key="day" class="day-cell" :class="{ current: day === 12, event: day === 15 || day === 18 }">
+            <span v-for="day in 30" 
+                  :key="day" 
+                  class="day-cell" 
+                  :class="{ current: day === 13, event: hasEvent(day) }"
+                  :title="getEventTitle(day)">
               {{ day }}
             </span>
           </div>
           <div class="cal-legend">
             <div><span class="legend-dot current"></span> Bugun</div>
-            <div><span class="legend-dot event"></span> Muhim Topshiriq</div>
+            <div><span class="legend-dot event"></span> Rejam</div>
           </div>
         </div>
 
@@ -107,7 +112,6 @@
             <p class="log-entry"><code>[19:02:40]</code> Foydalanuvchi interfeysi muvaffaqiyatli yuklandi.</p>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -118,52 +122,36 @@ import { ref, onMounted } from 'vue'
 import HelloWorld from '../components/HelloWorld.vue'
 
 const isRefreshing = ref(false)
-const userName = ref('Foydalanuvchi') // Dinamik o'zgaruvchi
+const userName = ref('Foydalanuvchi')
+const events = ref([
+  { date: 15, title: 'Matematika imtihoni' },
+  { date: 18, title: 'Taqdirlash marosimi' }
+]);
 
 onMounted(() => {
-  // Sahifa yuklanganda LocalStorage dan ismni oladi
   const savedUser = localStorage.getItem('user_login')
-  if (savedUser) {
-    userName.value = savedUser
-  }
+  if (savedUser) userName.value = savedUser
 })
 
-const operationalBulletins = ref([
-  {
-    id: 1,
-    priority: 'high',
-    badgeText: 'Muhim',
-    timestamp: 'Bugun, 09:12',
-    title: 'Yakuniy Davlat Attestatsiyasi Tartibi',
-    description: '9-sinf bitiruvchilari uchun yakuniy nazorat ishlari va imtihon biletlari tasdiqlandi. Tayyorgarlik materiallarini maktab elektron kutubxona tizimidan yuklab olishingiz mumkin.',
-    author: 'Maktab Ma\'muriyati'
-  },
-  {
-    id: 2,
-    priority: 'normal',
-    badgeText: 'Eslatma',
-    timestamp: 'Kecha, 14:00',
-    title: 'Yozgi Ta\'mirlash Ishlari va Xavfsizlik Texnikasi',
-    description: 'Maktab hududida rejaviy yozgi rekonstruksiya ishlari ketayotganligi munosabati bilan barcha o\'quvchilardan ehtiyotkorlik choralariga va texnik xavfsizlik qoidalariga rioya qilishlari qat\'iy so\'raladi.',
-    author: 'Xavfsizlik bo\'limi'
-  },
-  {
-    id: 3,
-    priority: 'low',
-    badgeText: 'Tadbir',
-    timestamp: '08 Iyun, 11:30',
-    title: 'Yil Sarhisobi va "Eng Bilimli O\'quvchi" Tanlovi',
-    description: 'Joriy o\'quv yili yakunlari bo\'yicha eng yuqori reyting ball to\'plagan o\'quvchilarni taqdirlash marosimi kelasi dushanba kuni soat 10:00 da maktab faollar zalida bo\'lib o\'tadi.',
-    author: 'Yoshlar Ittifoqi'
+const addNewEvent = () => {
+  const day = prompt("Kunni kiriting (1-30):");
+  const title = prompt("Reja nomini kiriting:");
+  if (day && title && parseInt(day) >= 1 && parseInt(day) <= 30) {
+    events.value.push({ date: parseInt(day), title: title });
   }
+};
+
+const hasEvent = (day) => events.value.some(e => e.date === day);
+const getEventTitle = (day) => events.value.find(e => e.date === day)?.title || '';
+
+const operationalBulletins = ref([
+  { id: 1, priority: 'high', badgeText: 'Muhim', timestamp: 'Bugun, 09:12', title: 'Yakuniy Davlat Attestatsiyasi Tartibi', description: '9-sinf bitiruvchilari uchun yakuniy nazorat ishlari va imtihon biletlari tasdiqlandi.', author: 'Maktab Ma\'muriyati' },
+  { id: 2, priority: 'normal', badgeText: 'Eslatma', timestamp: 'Kecha, 14:00', title: 'Yozgi Ta\'mirlash Ishlari', description: 'Maktab hududida yozgi rekonstruksiya ishlari ketayotganligi munosabati bilan ehtiyot bo\'ling.', author: 'Xavfsizlik bo\'limi' }
 ])
 
 const refreshDashboardMetrics = () => {
   isRefreshing.value = true
-  setTimeout(() => {
-    isRefreshing.value = false
-    console.log("Dashboard ma'lumotlari kesh bilan qayta bog'landi.")
-  }, 1000)
+  setTimeout(() => { isRefreshing.value = false }, 1000)
 }
 
 const archiveBulletin = (id) => {
@@ -172,7 +160,10 @@ const archiveBulletin = (id) => {
 </script>
 
 <style scoped>
+/* Avvalgi stillar... */
+.add-event-btn { background: #10b981; color: white; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 10px; font-weight: bold; margin-left: 10px; }
 .analytics-dashboard-view { display: flex; flex-direction: column; gap: 28px; font-family: 'Inter', sans-serif; }
+/* (Qolgan stillar o'zgarishsiz qoldi) */
 .view-title-segment { display: flex; justify-content: space-between; align-items: center; background: white; padding: 20px 24px; border-radius: 16px; border: 1px solid #e2e8f0; }
 .view-title-segment h1 { margin: 0; font-size: 24px; color: #0f172a; font-weight: 800; letter-spacing: -0.5px; }
 .view-title-segment p { margin: 4px 0 0 0; color: #64748b; font-size: 14px; }

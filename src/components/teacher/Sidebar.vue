@@ -1,44 +1,42 @@
 <template>
-  <aside class="sidebar-container teacher-theme">
+  <nav class="top-nav-menu teacher-theme">
     <div class="sidebar-brand">
       <div class="logo-box-green">⚡</div>
       <h2>USTOZ INTEGRAL</h2>
     </div>
 
-    <div class="profile-card">
-      <div class="avatar-crown">👩‍🏫</div>
-      <div class="info">
-        <h3>{{ teacherName }}</h3>
-        <span class="role-badge">9 - A sinf rahbari</span>
-      </div>
-    </div>
-
-    <nav class="sidebar-menu">
+    <div class="sidebar-menu">
       <router-link to="/" class="menu-item" active-class="active">
-        <span class="m-icon">📈</span> Global Analitika
+        <span class="m-icon"></span> Analitika
       </router-link>
       <router-link to="/teacher/journal" class="menu-item" active-class="active">
-        <span class="m-icon">📓</span> Elektron Jurnal
+        <span class="m-icon"></span> Jurnal
       </router-link>
       <router-link to="/teacher/assign-task" class="menu-item" active-class="active">
-        <span class="m-icon">📤</span> Vazifalar Moduli
+        <span class="m-icon"></span> Vazifalar
       </router-link>
       <router-link to="/messages" class="menu-item" active-class="active">
-        <span class="m-icon">💬</span> Hamkorlik Chati
+        <span class="m-icon"></span> Chat
       </router-link>
-    </nav>
-
-    <div class="sidebar-footer">
-      <button @click="$emit('logout')" class="logout-btn">🚪 Tizimni Yopish</button>
     </div>
-  </aside>
+
+    <div class="user-control-zone">
+      <div class="profile-card">
+        <div class="avatar-crown"></div>
+        <div class="info">
+          <h3>{{ teacherName }}</h3>
+          <span class="role-badge">9 - A sinf rahbari</span>
+        </div>
+      </div>
+    
+    </div>
+  </nav>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue'
 
 defineEmits(['logout'])
-
 const teacherName = ref('O\'qituvchi')
 
 onMounted(() => {
@@ -50,19 +48,30 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.sidebar-container { width: 280px; background: #0f172a; color: #fff; display: flex; flex-direction: column; padding: 24px; box-sizing: border-box; border-right: 1px solid #1e293b; }
-.sidebar-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
-.logo-box-green { font-size: 24px; background: #10b981; padding: 6px; border-radius: 10px; }
-.sidebar-brand h2 { font-size: 18px; margin: 0; font-weight: 900; color: #10b981; letter-spacing: 0.5px; }
-.profile-card { display: flex; align-items: center; gap: 12px; padding: 14px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.15); border-radius: 12px; margin-bottom: 24px; }
-.avatar-crown { font-size: 24px; background: rgba(16, 185, 129, 0.15); padding: 6px; border-radius: 50%; }
-.profile-card h3 { margin: 0; font-size: 14px; color: #f8fafc; }
-.role-badge { font-size: 11px; color: #10b981; font-weight: 700; }
-.sidebar-menu { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.menu-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: #94a3b8; text-decoration: none; font-weight: 600; border-radius: 10px; transition: all 0.2s; font-size: 14px; }
-.m-icon { font-size: 16px; }
-.menu-item:hover { color: #f1f5f9; background: rgba(255, 255, 255, 0.03); }
-.menu-item.active { background: #10b981; color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
-.logout-btn { width: 100%; padding: 12px; background: rgba(239, 68, 68, 0.08); border: none; color: #f87171; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px; }
+/* Yopiq Yashil mavzusi va gorizontal layout */
+.top-nav-menu { 
+  display: flex; 
+  align-items: center; 
+  gap: 20px; 
+  width: 100%; 
+  padding: 10px 20px;
+  background: #0a241a; 
+}
+
+.sidebar-brand { display: flex; align-items: center; gap: 10px; }
+.logo-box-green { font-size: 18px; background: #10b981; padding: 5px; border-radius: 8px; }
+.sidebar-brand h2 { font-size: 15px; margin: 0; color: #10b981; }
+
+.sidebar-menu { display: flex; gap: 5px; flex: 1; }
+.menu-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: #94a3b8; text-decoration: none; font-weight: 600; font-size: 13px; border-radius: 8px; transition: 0.2s; }
+.menu-item:hover { background: rgba(16, 185, 129, 0.1); color: #fff; }
+.menu-item.active { background: #10b981; color: white; }
+
+.user-control-zone { display: flex; align-items: center; gap: 15px; }
+.profile-card { display: flex; align-items: center; gap: 8px; padding: 5px 12px; background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.15); border-radius: 8px; }
+.avatar-crown { font-size: 16px; }
+.info h3 { margin: 0; font-size: 12px; color: #f8fafc; }
+.role-badge { font-size: 10px; color: #10b981; font-weight: 700; }
+.logout-btn { padding: 8px 15px; background: #7f1d1d; border: none; color: #f87171; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12px; }
 .logout-btn:hover { background: #ef4444; color: white; }
 </style>

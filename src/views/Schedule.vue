@@ -2,7 +2,7 @@
   <div class="schedule-architecture-view">
     <header class="section-identity-bar">
       <h2>📅 Haftalik O'quv Jadvali (To'liq)</h2>
-      <p>9-"B" Sinf | O'quv yili 2026 | Barcha fanlar bo'yicha dars taqsimoti</p>
+      <p>9-"A" Sinf | O'quv yili 2026 | Barcha fanlar bo'yicha dars taqsimoti</p>
     </header>
 
     <div class="schedule-grid">

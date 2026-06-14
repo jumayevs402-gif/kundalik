@@ -2,7 +2,7 @@
   <div class="grades-architecture-view">
     <header class="section-identity-bar">
       <h2>💯 Akademik Baholar Tablosu (To'liq)</h2>
-      <p>Sardor Rahimov | 9-"B" Sinf | O'quv yili: 2026</p>
+      <p>Sardor Rahimov | 9-"A" Sinf | O'quv yili: 2026</p>
     </header>
 
     <div class="grades-table-card">
